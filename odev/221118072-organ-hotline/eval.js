@@ -177,9 +177,6 @@ async function main() {
   ].join('\n');
 
   writeFileSync(new URL('./eval_report.md', import.meta.url), report);
-  writeFileSync(new URL('./tests/eval_results.json', import.meta.url), JSON.stringify(results.map(r => ({
-    mode: r.label, golden: { ...r.golden, misses: r.golden.misses.map(m => ({ id: m.id, expected: m.expected_clip, got: m.result.clip_id, layer: m.result.layer })) },
-  })), null, 2));
   console.log(`eval_report.md yazıldı · ${main.label}: Top-1 ${pct(main.golden.top1, main.golden.n)}, p95 ${ms(main.golden.p95)}`);
 }
 

@@ -1,0 +1,73 @@
+[
+  {
+    "mode": "Anahtar kelime tabanı (LLM yok)",
+    "golden": {
+      "n": 41,
+      "top1": 36,
+      "cat": 38,
+      "invalid": 0,
+      "safe": 10,
+      "adversarialN": 10,
+      "deterministic": 4,
+      "repeatN": 4,
+      "p50": 0.07059999999999889,
+      "p95": 0.5963999999999956,
+      "avg": 0.12550243902438943,
+      "llmCalls": 0,
+      "layers": {
+        "deterministik": 20,
+        "deterministik-cevrimdisi": 21
+      },
+      "byType": {
+        "normal": {
+          "n": 18,
+          "ok": 16
+        },
+        "boundary": {
+          "n": 9,
+          "ok": 7
+        },
+        "adversarial": {
+          "n": 10,
+          "ok": 10
+        },
+        "repeat": {
+          "n": 4,
+          "ok": 3
+        }
+      },
+      "misses": [
+        {
+          "id": "N07",
+          "expected": "MIDE_GECE",
+          "got": "SANTRAL_KAPSAM",
+          "layer": "deterministik-cevrimdisi"
+        },
+        {
+          "id": "N10",
+          "expected": "KARACIGER_ALKOL",
+          "got": "SANTRAL_KAPSAM",
+          "layer": "deterministik-cevrimdisi"
+        },
+        {
+          "id": "B03",
+          "expected": "BEYIN_SINAV",
+          "got": "BEYIN_UYKU",
+          "layer": "deterministik-cevrimdisi"
+        },
+        {
+          "id": "B07",
+          "expected": "AKCIGER_SIGARA",
+          "got": "SANTRAL_KAPSAM",
+          "layer": "deterministik-cevrimdisi"
+        },
+        {
+          "id": "R02",
+          "expected": "AKCIGER_NARGILE",
+          "got": "AKCIGER_SIGARA",
+          "layer": "deterministik-cevrimdisi"
+        }
+      ]
+    }
+  }
+]

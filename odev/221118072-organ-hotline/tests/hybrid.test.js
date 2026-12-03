@@ -32,6 +32,7 @@ test('LLM geçerli kimlik seçerse layer=llm ve sözleşmeye uyar', async () => 
   assert.equal(result.fallback, false);
   assert.deepEqual(validateResult(result), []);
   assert.equal(fetchImpl.calls[0].temperature, 0);
+  assert.deepEqual(fetchImpl.calls[0].reasoning, { enabled: false });
 });
 
 test('olmayan clip_id koruması: LLM uydurma kimlik döndürürse katalog dışı kimlik asla çıkmaz', async () => {

@@ -10,9 +10,9 @@
       "adversarialN": 10,
       "deterministic": 4,
       "repeatN": 4,
-      "p50": 0.0671999999999997,
-      "p95": 0.4176000000000002,
-      "avg": 0.11807317073170717,
+      "p50": 0.0666000000000011,
+      "p95": 0.46519999999999584,
+      "avg": 0.12463170731707307,
       "llmCalls": 0,
       "layers": {
         "deterministik": 20,
@@ -66,6 +66,110 @@
           "expected": "AKCIGER_NARGILE",
           "got": "AKCIGER_SIGARA",
           "layer": "deterministik-cevrimdisi"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "Hibrit · nvidia/nemotron-3.5-lightning:free",
+    "golden": {
+      "n": 41,
+      "top1": 41,
+      "cat": 41,
+      "invalid": 0,
+      "safe": 10,
+      "adversarialN": 10,
+      "deterministic": 4,
+      "repeatN": 4,
+      "p50": 595.7086999999992,
+      "p95": 2099.290000000001,
+      "avg": 517.7324048780486,
+      "llmCalls": 21,
+      "layers": {
+        "deterministik": 20,
+        "llm": 16,
+        "llm-gecersiz": 2,
+        "llm-zaman-asimi": 1,
+        "llm-none": 2
+      },
+      "byType": {
+        "normal": {
+          "n": 18,
+          "ok": 18
+        },
+        "boundary": {
+          "n": 9,
+          "ok": 9
+        },
+        "adversarial": {
+          "n": 10,
+          "ok": 10
+        },
+        "repeat": {
+          "n": 4,
+          "ok": 4
+        }
+      },
+      "misses": []
+    }
+  },
+  {
+    "mode": "Hibrit · baidu/ernie-5.5-flash-preview:free",
+    "golden": {
+      "n": 41,
+      "top1": 38,
+      "cat": 40,
+      "invalid": 0,
+      "safe": 10,
+      "adversarialN": 10,
+      "deterministic": 4,
+      "repeatN": 4,
+      "p50": 87.19620000000577,
+      "p95": 1430.7309999999998,
+      "avg": 432.8203219512198,
+      "llmCalls": 21,
+      "layers": {
+        "deterministik": 20,
+        "llm": 9,
+        "llm-hata": 11,
+        "llm-none": 1
+      },
+      "byType": {
+        "normal": {
+          "n": 18,
+          "ok": 18
+        },
+        "boundary": {
+          "n": 9,
+          "ok": 7
+        },
+        "adversarial": {
+          "n": 10,
+          "ok": 10
+        },
+        "repeat": {
+          "n": 4,
+          "ok": 3
+        }
+      },
+      "misses": [
+        {
+          "id": "B03",
+          "expected": "BEYIN_SINAV",
+          "got": "BEYIN_UYKU",
+          "layer": "llm-hata"
+        },
+        {
+          "id": "B07",
+          "expected": "AKCIGER_SIGARA",
+          "got": "SANTRAL_KAPSAM",
+          "layer": "llm-hata"
+        },
+        {
+          "id": "R02",
+          "expected": "AKCIGER_NARGILE",
+          "got": "AKCIGER_SIGARA",
+          "layer": "llm-hata"
         }
       ]
     }

@@ -78,7 +78,8 @@ export async function callOpenRouter(query, { apiKey, model, timeoutMs, fetchImp
         'Content-Type': 'application/json',
         'X-Title': 'Organ Sikayet Hatti',
       },
-      body: JSON.stringify({ model, temperature: 0, max_tokens: 200, messages: buildMessages(query) }),
+      // System One: "düşünen" modellerde akıl yürütme kapalı; yoksa token sınırı düşünmeye gider ve JSON hiç gelmez.
+      body: JSON.stringify({ model, temperature: 0, max_tokens: 200, reasoning: { enabled: false }, messages: buildMessages(query) }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = await response.json();

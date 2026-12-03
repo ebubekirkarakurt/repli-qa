@@ -154,16 +154,21 @@ async function playClip(clip, { loop = false } = {}) {
   const audio = await loadAudio(clip);
   if (token !== playToken) return;
   const duration = audio?.duration && Number.isFinite(audio.duration) ? audio.duration : total * SECONDS_PER_CHAR;
-  const started = performance.now();
+  let started = performance.now();
+  // Tarayıcı sesi reddederse (otomatik oynatma politikası) altyazı donmasın: süreyi saatle say.
+  let useClock = !audio;
   if (audio) {
     currentAudio = audio;
     audio.loop = loop;
-    audio.play().catch(() => {});
+    audio.play().catch(() => {
+      useClock = true;
+      started = performance.now();
+    });
   }
   let shown = -1;
   progressTimer = setInterval(() => {
     if (token !== playToken) return;
-    const elapsed = audio ? audio.currentTime : (performance.now() - started) / 1000;
+    const elapsed = useClock ? (performance.now() - started) / 1000 : audio.currentTime;
     const ratio = Math.min(1, elapsed / duration);
     let acc = 0;
     let index = parts.length - 1;
@@ -177,7 +182,7 @@ async function playClip(clip, { loop = false } = {}) {
       renderTranscript(clip, index);
     }
     $('progress-bar').style.width = `${(ratio * 100).toFixed(1)}%`;
-    const finished = audio ? audio.ended : ratio >= 1;
+    const finished = useClock ? ratio >= 1 : audio.ended;
     if (finished && !loop) {
       clearInterval(progressTimer);
       figure.classList.remove('speaking');

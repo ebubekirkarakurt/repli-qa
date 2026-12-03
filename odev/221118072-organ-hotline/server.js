@@ -13,9 +13,9 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8000;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4','.svg': 'image/svg+xml', '.png': 'image/png',
 };
-const PUBLIC = ['index.html', 'assets/', 'src/catalog.js', 'src/router.js', 'src/app.js', 'src/organs.js', 'klipler/'];
+const PUBLIC = ['index.html', 'assets/', 'src/catalog.js', 'src/router.js', 'src/app.js', 'src/organs.js', 'klipler/', 'demo/'];
 
 function readBody(req, limit = 10_000) {
   return new Promise((resolve, reject) => {

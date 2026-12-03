@@ -100,11 +100,11 @@ kullanıcı ──► /api/route ──► 1) deterministik ön-katman (src/rout
 ## AI Ajan Beyanı
 
 - **Kullanılan araç:** Claude Code. Repo kurallarının ve CI değerlendiricisinin incelenmesi; SPEC, katalog, yönlendirici, testler, eval koşucusu ve arayüz kodunun yazılması.
-- **Ajanın hataları ve benim yakaladıklarım:**
-  1. _(Kendi gözlemin: örn. arayüzde denerken fark ettiğin bir hata ve nasıl düzelttirdiğin)_
-  2. _(…)_
-  3. _(…)_
-- **Ajanın kendi raporladığı ve düzelttiği hatalar:**
+- **Ajanı yönlendirdiğim ve düzelttiğim yerler:**
+  1. **Plan hatası:** Ajanın ilk planı derste zaten yapılmış olan canlı hackathon adımlarını da içeriyordu. Bunu düzelttim; plan yalnızca sprint teslimine indirildi.
+  2. **Özgünlük:** Ajanın ilk alan önerileri kalabalık konulara yakındı (açık PR'ların yaklaşık 9'u "Git Acil Servis"). Örnek projeleri (Repliqa-History, kumanda-kimde) gösterip karakter temelli ve özgün bir alan istedim. "Organ Şikâyet Hattı"nı ben seçtim, repo adının da İngilizce olmasını ben istedim.
+  3. **Teslim biçimi:** PR yapısını sınıf arkadaşlarımın PR'larına göre kurdurdum: fork, `odev/<no>-<kod>` dalı, tek klasör.
+  4. **Ezber riski:** Ajan altın seti ve anahtar kelimeleri aynı oturumda yazdı; anahtar kelime tabanı altın sette %87,8 aldı. Bu sonucu "başarı" olarak değil, ezber riski olarak raporlattım. Gerçek başarı, kör deneme seti ve hibrit LLM modu ile ayrıca ölçülür (`eval_report.md`).
+- **Ajanın kendi testlerinin yakaladığı ve düzelttiği hatalar:**
   - Anahtar kelime eşleşmesi kelime başına göre yapıldığı için "bıraktım" kelimesi `bira` ile, "kolay" kelimesi `kola` ile eşleşiyordu. Bu yüzden "Sigarayı bıraktım" cümlesi alkol klibine kayabiliyordu. Tam kelime eşleşmesi (`bira$`) eklendi ve bunu kanıtlayan birim testi yazıldı.
   - Ders CI'ının gizli anahtar taraması kelime sınırı kullanmıyor (`sk-...` deseni). Uzun, tireli kimlikler yanlış alarm verebileceği için klip kimlikleri `BEYIN_UYKU` biçiminde, alt çizgili ve kısa tutuldu.
-- **Dürüstlük notu:** Altın set ile anahtar kelimeleri aynı ajan yazdı. Bu yüzden anahtar kelime tabanının altın setteki başarısı iyimserdir. Bunu ölçmek için ajanın görmediği, **benim yazdığım** kör deneme seti (`tests/blind_probe.json`) ayrıca raporlanır.

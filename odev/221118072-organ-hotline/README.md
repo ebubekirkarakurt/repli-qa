@@ -4,8 +4,8 @@
 > Vücuduna ne yaptığını itiraf et ("Dün gece sabaha kadar dizi izledim"). Santral seni ilgili organa bağlasın, organ da kendi ağzından şikâyet etsin.
 
 - **Öğrenci:** Ebubekir Karakurt · 221118072 · **Klasör:** `odev/221118072-organ-hotline/`
-- **Canlı demo:** _(Vercel linki buraya)_
-- **Demo video (84 sn):** [`demo/organ-hotline-demo.mp4`](demo/organ-hotline-demo.mp4). Senaryolu otomatik kayıt: `tools/demo_video.py` Edge'i Playwright ile sürer, klip seslerini ekrandaki anlara hizalar.
+- **Canlı demo:** https://organ-hotline.vercel.app
+- **Demo video (82 sn):** [`demo/organ-hotline-demo.mp4`](demo/organ-hotline-demo.mp4). Canlı siteden senaryolu otomatik kayıt: `tools/demo_video.py` Edge'i Playwright ile sürer, klip seslerini ekrandaki anlara hizalar.
 - **Ders:** YZM301 Yazılım Gerçekleme ve Test · Dr. Nurettin Şenyer · Yol B (kendi klip setimiz)
 
 ## Ne yapıyor?

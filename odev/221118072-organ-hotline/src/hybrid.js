@@ -15,6 +15,12 @@ const SPECIAL_LABELS = {
   TESHIS: 'SANTRAL_TESHIS',
 };
 
+// .env.example'daki yer tutucu ya da boş değer "anahtar yok" sayılır; yoksa her istek 401 ile fallback'e düşer.
+export function resolveApiKey(value) {
+  const key = String(value ?? '').trim();
+  return key && !/your_.*_here/i.test(key) ? key : undefined;
+}
+
 export function buildMessages(query) {
   const list = TOPIC_CLIPS
     .map(clip => `- ${clip.id} (${ORGANS[clip.organ].name}): ${clip.description}`)

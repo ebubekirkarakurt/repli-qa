@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { routeOffline, validateResult } from './src/router.js';
 import { CLIP_BY_ID } from './src/catalog.js';
-import { route, DEFAULT_MODEL } from './src/hybrid.js';
+import { route, resolveApiKey, DEFAULT_MODEL } from './src/hybrid.js';
 
 try { process.loadEnvFile(); } catch { /* anahtar yoksa yalnızca deterministik eval */ }
 
@@ -112,7 +112,7 @@ function thresholdTable(s, hybrid) {
 }
 
 async function main() {
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const apiKey = resolveApiKey(process.env.OPENROUTER_API_KEY);
   const diffModels = arg('--diff')?.split(',').map(m => m.trim()).filter(Boolean);
   const models = diffModels?.length ? diffModels : apiKey ? [process.env.OPENROUTER_MODEL || DEFAULT_MODEL] : [];
   if (models.length && !apiKey) throw new Error('--diff için .env içinde OPENROUTER_API_KEY gerekli.');

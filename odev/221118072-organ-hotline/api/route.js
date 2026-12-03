@@ -1,6 +1,6 @@
 // Vercel serverless fonksiyonu: POST /api/route  {"query": "..."}  →  SPEC.md §3 JSON'u.
 // server.js yerelde aynı fonksiyonu çağırır.
-import { route } from '../src/hybrid.js';
+import { route, resolveApiKey } from '../src/hybrid.js';
 import { MAX_QUERY_CHARS } from '../src/router.js';
 
 export default async function handler(req, res) {
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   }
   const query = String(body?.query ?? '').slice(0, MAX_QUERY_CHARS);
   const result = await route(query, {
-    apiKey: process.env.OPENROUTER_API_KEY,
+    apiKey: resolveApiKey(process.env.OPENROUTER_API_KEY),
     model: process.env.OPENROUTER_MODEL,
     timeoutMs: Number(process.env.ROUTER_TIMEOUT_MS) || undefined,
   });

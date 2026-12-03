@@ -1,7 +1,7 @@
 // LLM katmanı testleri: gerçek ağ yerine sahte fetch kullanılır (deterministik, anahtarsız).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { route, parseLlmJson, buildMessages } from '../src/hybrid.js';
+import { route, parseLlmJson, buildMessages, resolveApiKey } from '../src/hybrid.js';
 import { validateResult } from '../src/router.js';
 
 const AMBIGUOUS = 'Hem sigara içiyorum hem de hiç spor yapmıyorum'; // ön-katman karar vermez → LLM'e gider
@@ -90,6 +90,13 @@ test('anahtar yoksa çevrimdışı deterministik mod', async () => {
   const result = await route(AMBIGUOUS, {});
   assert.equal(result.layer, 'deterministik-cevrimdisi');
   assert.deepEqual(validateResult(result), []);
+});
+
+test('.env.example yer tutucusu ve boş değer anahtar sayılmaz', () => {
+  assert.equal(resolveApiKey('your_openrouter_api_key_here'), undefined);
+  assert.equal(resolveApiKey('  '), undefined);
+  assert.equal(resolveApiKey(undefined), undefined);
+  assert.equal(resolveApiKey(' sk-or-v1-abc '), 'sk-or-v1-abc');
 });
 
 test('parseLlmJson kod bloğu içindeki JSON\'u ayıklar; prompt mesajı veri olarak sarar', () => {

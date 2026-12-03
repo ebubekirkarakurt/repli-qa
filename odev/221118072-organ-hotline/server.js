@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import routeHandler from './api/route.js';
 import healthHandler from './api/health.js';
+import { resolveApiKey } from './src/hybrid.js';
 
 try { process.loadEnvFile(); } catch { /* .env yoksa deterministik modda çalışır */ }
 
@@ -54,6 +55,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  const llm = process.env.OPENROUTER_API_KEY ? `LLM açık (${process.env.OPENROUTER_MODEL || 'varsayılan model'})` : 'LLM kapalı, deterministik mod';
+  const llm = resolveApiKey(process.env.OPENROUTER_API_KEY) ?`LLM açık (${process.env.OPENROUTER_MODEL || 'varsayılan model'})` : 'LLM kapalı, deterministik mod';
   console.log(`Organ Şikâyet Hattı → http://localhost:${PORT}  ·  ${llm}`);
 });
